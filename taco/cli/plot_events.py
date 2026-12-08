@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import os
 
 # === 1. Load tweets feature table ===
-df = pd.read_csv("/Users/liuhongchuan/Documents/trae_projects/Topic-TACO_Signal/result/tweets_features.csv")
+df = pd.read_csv("result/tweets_features.csv")
 
 # Convert window_center to datetime and sort
 df["date"] = pd.to_datetime(df["date"], errors="coerce").dt.tz_localize(None).dt.normalize()
@@ -37,7 +37,7 @@ q95 = ts_signal.quantile(0.95)
 q05 = ts_signal.quantile(0.05)
 
 # === 2. Load deduped extreme events ===
-ev = pd.read_csv("/Users/liuhongchuan/Documents/trae_projects/Topic-TACO_Signal/result/events_deduped.csv")
+ev = pd.read_csv("result/events_deduped.csv")
 ev["window_center"] = pd.to_datetime(ev["window_center"], errors="coerce").dt.tz_localize(None).dt.normalize()
 ev = ev[(ev["window_center"] >= START) & (ev["window_center"] <= END)]
 
@@ -73,7 +73,7 @@ ax.grid(True, linestyle=":", linewidth=0.7)
 ax.legend()
 
 plt.tight_layout()
-out_dir = "/Users/liuhongchuan/Documents/trae_projects/Topic-TACO_Signal/super_taco"
+out_dir = "super_taco"
 os.makedirs(out_dir, exist_ok=True)
 out_png = os.path.join(out_dir, "taco_signal_timeseries.png")
 out_svg = os.path.join(out_dir, "taco_signal_timeseries.svg")

@@ -15,3 +15,7 @@ outputs/
 .Trash/
 .Spotlight-V100/
 .fseventsd/
+
+# Archives
+*.zip
+__MACOSX/
